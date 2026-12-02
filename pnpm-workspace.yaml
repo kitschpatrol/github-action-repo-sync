@@ -2,9 +2,8 @@ allowBuilds:
   esbuild: true
   unrs-resolver: true
 minimumReleaseAgeExclude:
-  - '@kitschpatrol/chagent@0.4.0'
-  - lognow@0.8.8
-  - metascope@0.13.9
+  - '@kitschpatrol/chagent@0.9.0'
+  - metascope@0.13.11
 peerDependencyRules:
   allowedVersions:
     # Remove once the installed version declares ESLint 10 support.
