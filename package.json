@@ -33,19 +33,19 @@
 	"devDependencies": {
 		"@actions/core": "^3.0.1",
 		"@actions/github": "^9.1.1",
-		"@kitschpatrol/chagent": "^0.5.0",
-		"@kitschpatrol/shared-config": "^8.14.0",
+		"@kitschpatrol/chagent": "^0.9.0",
+		"@kitschpatrol/shared-config": "^8.15.0",
 		"@octokit/rest": "^22.0.1",
 		"@types/node": "~24.13.6",
 		"bumpp": "^12.3.0",
 		"esbuild": "^0.28.2",
-		"metascope": "^0.13.9",
+		"metascope": "^0.13.11",
 		"shx": "^0.4.0",
 		"tsx": "^4.23.15",
 		"typescript": "~6.0.3",
-		"vitest": "^5.0.5"
+		"vitest": "^5.1.2"
 	},
-	"packageManager": "pnpm@12.23.0",
+	"packageManager": "pnpm@12.25.1",
 	"engines": {
 		"node": "^24.16.0 || >=26.3.0"
 	}
