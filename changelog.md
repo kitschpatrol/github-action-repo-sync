@@ -7,6 +7,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 (Node.js support requirements have sometimes increased in minor or patch releases.)
 
+Entries are drafted with LLM assistance via [Chagent](https://github.com/kitschpatrol/chagent).
+
+## [5.0.9] - 2026-12-02
+
+### Fixed
+
+- Preserve multibyte filenames when reading Git’s list of ignored paths during metadata discovery.
+
+### Security
+
+- Update the bundled `fast-xml-parser` to address GHSA-7cfw-w2rf-f3jc and GHSA-474x-hrwr-fgx4.
+- Harden the bundled `plist` parser against malformed binary property lists and unsafe dictionary keys.
+
+### Documentation
+
+- Update the README workflow example to pin the action to `v5.0.8`.
+
+### Maintenance
+
+- Update the bundled metascope requirement to `^0.13.11` and refresh the Tree-sitter WebAssembly runtime used to parse Ruby and Python metadata.
+- Add `chagent` to generate changelog entries during version bumps and update the GitHub Actions that extract release notes and publish releases.
+- Refresh pnpm, Vitest, shared configuration, and pinned actions for CI and automated dependency updates. Use shared lint defaults for the changelog and `chagent`.
+
 ## [5.0.8] - 2026-11-01
 
 ### Documentation
@@ -304,3 +327,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [5.0.6]: https://github.com/kitschpatrol/github-action-repo-sync/compare/v5.0.5...v5.0.6
 [5.0.7]: https://github.com/kitschpatrol/github-action-repo-sync/compare/v5.0.6...v5.0.7
 [5.0.8]: https://github.com/kitschpatrol/github-action-repo-sync/compare/v5.0.7...v5.0.8
+[5.0.9]: https://github.com/kitschpatrol/github-action-repo-sync/compare/v5.0.8...v5.0.9
