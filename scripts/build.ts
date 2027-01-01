@@ -1,12 +1,4 @@
-import type {
-	BuildResult,
-	OnLoadArgs,
-	OnLoadResult,
-	OnResolveArgs,
-	OnResolveResult,
-	Plugin,
-	PluginBuild,
-} from 'esbuild'
+import type { OnLoadResult, OnResolveResult, Plugin, PluginBuild } from 'esbuild'
 import { build } from 'esbuild'
 import { copyFile, mkdir, readdir, realpath } from 'node:fs/promises'
 import { createRequire } from 'node:module'
@@ -27,16 +19,13 @@ function nativeAddonStubPlugin(): Plugin {
 	return {
 		name: 'native-addon-stub',
 		setup(pluginBuild: PluginBuild): void {
-			pluginBuild.onResolve(
-				{ filter: TOKEI_PACKAGE_REGEX },
-				(args: OnResolveArgs): OnResolveResult => ({
-					namespace: 'native-stub',
-					path: args.path,
-				}),
-			)
+			pluginBuild.onResolve({ filter: TOKEI_PACKAGE_REGEX }, (args): OnResolveResult => ({
+				namespace: 'native-stub',
+				path: args.path,
+			}))
 			pluginBuild.onLoad(
 				{ filter: MATCH_ALL_REGEX, namespace: 'native-stub' },
-				(_args: OnLoadArgs): OnLoadResult => ({
+				(_args): OnLoadResult => ({
 					contents: 'export default {}; export function tokei() { return {} }',
 					loader: 'js',
 				}),
@@ -67,7 +56,7 @@ function treeSitterWasmPlugin(): Plugin {
 	return {
 		name: 'tree-sitter-wasm',
 		setup(pluginBuild: PluginBuild): void {
-			pluginBuild.onEnd(async (result: BuildResult): Promise<void> => {
+			pluginBuild.onEnd(async (result): Promise<void> => {
 				if (result.errors.length > 0) {
 					return
 				}
@@ -82,11 +71,11 @@ function treeSitterWasmPlugin(): Plugin {
 				const metascopeGrammars = join('node_modules', 'metascope', 'dist', 'grammars')
 
 				// Extracted variables to satisfy strict type/lint rules naturally
-				const allMetascopeFiles: string[] = await readdir(metascopeGrammars)
-				const wasmFiles: string[] = allMetascopeFiles.filter((f: string) => f.endsWith('.wasm'))
+				const allMetascopeFiles = await readdir(metascopeGrammars)
+				const wasmFiles: string[] = allMetascopeFiles.filter((f) => f.endsWith('.wasm'))
 
 				await Promise.all(
-					wasmFiles.map(async (f: string) =>
+					wasmFiles.map(async (f) =>
 						copyFile(join(metascopeGrammars, f), join(grammarsDirectory, f)),
 					),
 				)
